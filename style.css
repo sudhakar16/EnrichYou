@@ -164,3 +164,26 @@ footer{background:var(--green-dark);color:#D5E5DD;padding:60px 0 28px}
   .contact .wrap>div{width:100%}
   .contact-photo{position:static;width:100%;height:auto;aspect-ratio:1/1}
 }
+/* Review box */
+.write{background:var(--white);border-radius:3px;padding:30px;display:grid;gap:18px}
+.write h3{margin:0;font-size:1.6rem;scroll-margin-top:130px}
+.write label{font-weight:700;display:grid;gap:6px}
+.write input:not([type=radio]),.write select,.write textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid #7C8580;border-radius:3px;background:var(--white);color:var(--ink);font:500 1rem/1.4 var(--body)}
+.write select{padding-inline:10px 4px}
+.write textarea{resize:vertical}
+.write .pair{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+.write p{margin:0}
+.write button:disabled{opacity:.6;cursor:default}
+.write .trap{position:absolute;left:-9999px}
+.rate{border:0;margin:0;padding:0;position:relative}
+.rate legend{font-weight:700;padding:0}
+.rate div{display:flex;flex-direction:row-reverse;justify-content:flex-end}
+.rate input{position:absolute;opacity:0;width:44px;height:44px}
+.rate label{width:46px;height:46px;cursor:pointer;color:#B9C0BC}
+.rate label::before{content:"★";font-size:2.5rem;line-height:46px}
+.rate label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#E09A00}
+.rate input:focus-visible+label{outline:3px solid var(--coral)}
+.note{margin:32px 0 0}
+.review blockquote{overflow-wrap:anywhere}
+@media(max-width:480px){.write{padding:22px}.write .pair{grid-template-columns:1fr}}

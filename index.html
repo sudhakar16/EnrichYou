@@ -22,7 +22,7 @@
       <li><a href="reviews.html">Reviews</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="btn" href="https://forms.gle/vAVYpY6kkzGXiDXc9" target="_blank" rel="noopener">Leave a review</a></li>
+      <li><a class="btn" href="reviews.html#write">Leave a review</a></li>
     </ul>
   </nav>
 </header>
@@ -106,14 +106,26 @@
     <div class="review-call">
       <div>
         <h2>What families are saying</h2>
-        <p data-no-reviews>Been to a class or a coaching session? Be the first to tell other families how it went.</p>
-        <div class="btn-row">
-          <a class="btn" href="https://forms.gle/vAVYpY6kkzGXiDXc9" target="_blank" rel="noopener">Leave a review</a>
-          <a class="btn btn-line" href="reviews.html">See the reviews page</a>
-        </div>
+        <p>Been to a class or a coaching session? Tell other families how it went.</p>
+        <a class="btn btn-line" href="reviews.html">See all reviews</a>
       </div>
-      <svg class="" style="" viewBox="0 0 260 200" aria-hidden="true"><path d="M14 24h232v132H112l-40 38v-38H14z" fill="#fff"/><path fill="#FFC02E" d="M44.0 53.0L49.1 64.9L62.1 66.1L52.3 74.7L55.2 87.4L44.0 80.7L32.8 87.4L35.7 74.7L25.9 66.1L38.9 64.9z"/><path fill="#FFC02E" d="M87.0 53.0L92.1 64.9L105.1 66.1L95.3 74.7L98.2 87.4L87.0 80.7L75.8 87.4L78.7 74.7L68.9 66.1L81.9 64.9z"/><path fill="#FFC02E" d="M130.0 53.0L135.1 64.9L148.1 66.1L138.3 74.7L141.2 87.4L130.0 80.7L118.8 87.4L121.7 74.7L111.9 66.1L124.9 64.9z"/><path fill="#FFC02E" d="M173.0 53.0L178.1 64.9L191.1 66.1L181.3 74.7L184.2 87.4L173.0 80.7L161.8 87.4L164.7 74.7L154.9 66.1L167.9 64.9z"/><path fill="#FFC02E" d="M216.0 53.0L221.1 64.9L234.1 66.1L224.3 74.7L227.2 87.4L216.0 80.7L204.8 87.4L207.7 74.7L197.9 66.1L210.9 64.9z"/><path d="M36 112h188M36 132h120" stroke="#1B4D3E" stroke-width="8"/></svg>
+      <form class="write" id="reviewForm">
+        <h3 id="write">Write a review</h3>
+        <fieldset class="rate">
+          <legend>Your rating</legend>
+          <div><input type="radio" name="stars" id="star5" value="5" required><label for="star5" title="5 stars"><span>5 stars</span></label><input type="radio" name="stars" id="star4" value="4" required><label for="star4" title="4 stars"><span>4 stars</span></label><input type="radio" name="stars" id="star3" value="3" required><label for="star3" title="3 stars"><span>3 stars</span></label><input type="radio" name="stars" id="star2" value="2" required><label for="star2" title="2 stars"><span>2 stars</span></label><input type="radio" name="stars" id="star1" value="1" required><label for="star1" title="1 star"><span>1 star</span></label></div>
+        </fieldset>
+        <div class="pair">
+          <label>First name<input name="name" id="rvName" maxlength="30" autocomplete="given-name" required></label>
+          <label>Program<select name="program" id="rvProgram"></select></label>
+        </div>
+        <label>Your review<textarea name="quote" id="rvQuote" rows="4" minlength="5" maxlength="600" required></textarea></label>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit">Post review</button>
+        <p class="small" id="reviewStatus" role="status">Your review shows on this site right away. Use your first name only.</p>
+      </form>
     </div>
+    <p id="reviewNote" class="note">Loading reviews...</p>
     <div class="review-list" id="reviewList"></div>
   </div>
 </section>
@@ -327,7 +339,7 @@ const PICTURES = [
   document.getElementById("emailButton").href = "mailto:" + SITE_DATA.contact.email;
   document.getElementById("signupLink").href = SITE_DATA.googleFormUrl;
   document.getElementById("signupFormFrame").src = SITE_DATA.googleFormEmbedUrl;
-  showReviews(3);
+  setUpReviews(3);
 </script>
 </body>
 </html>
