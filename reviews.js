@@ -31,34 +31,42 @@ function setUpReviews(limit) {
 
   form.program.innerHTML = PROGRAMS.map(p => `<option>${p}</option>`).join("");
 
-  fetch(REVIEW_API)
-    .then(r => r.json())
-    .then(data => {
-      const reviews = data.reviews.slice(0, limit || data.reviews.length);
-      if (reviews.length) note.remove();
-      else note.textContent = "No reviews yet. Yours could be the first one here.";
-      list.append(...reviews.map(reviewCard));
-    })
-    .catch(() => { note.textContent = "Reviews couldn't load right now. Try refreshing the page."; });
+  const say = (text, kind) => { status.textContent = text; status.className = "status " + (kind || ""); };
+
+  // Shows what is really saved, so a review on screen is always a saved one
+  async function load() {
+    const res = await fetch(REVIEW_API, { cache: "no-store" });
+    const { reviews } = await res.json();
+    list.replaceChildren(...reviews.slice(0, limit || reviews.length).map(reviewCard));
+    note.hidden = reviews.length > 0;
+    note.textContent = "No reviews yet. Yours could be the first one here.";
+    return reviews;
+  }
+  load().catch(() => { note.textContent = "Reviews couldn't load right now. Try refreshing the page."; });
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const review = Object.fromEntries(new FormData(form));
     button.disabled = true;
-    status.textContent = "Posting...";
+    say("Posting your review...");
     try {
       // Sent as plain text because the script can't answer a JSON preflight request
       const res = await fetch(REVIEW_API, { method: "POST", body: JSON.stringify(review) });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error);
-      note.remove();
-      list.prepend(reviewCard(data.review));
+      const saved = await load();
+      const mine = saved.findIndex(r => r.quote === data.review.quote && r.name === data.review.name);
+      if (mine < 0) throw new Error("Your review didn't save. Please try again, or email us and we'll add it.");
       form.reset();
-      status.textContent = "Thanks! Your review is up.";
-      list.firstChild.scrollIntoView({ block: "center" });
+      say("Your review is up! It's under \"What families are saying.\"", "good");
+      const card = list.children[mine];
+      if (card) {
+        card.classList.add("new");
+        card.scrollIntoView({ block: "center" });
+      }
     } catch (err) {
       const known = err instanceof Error && !(err instanceof TypeError) && !(err instanceof SyntaxError) && err.message;
-      status.textContent = known || "That didn't go through. Check your internet and try again.";
+      say(known || "That didn't go through. Check your internet and try again.", "bad");
     }
     button.disabled = false;
   });

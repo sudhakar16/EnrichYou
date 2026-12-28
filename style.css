@@ -187,3 +187,8 @@ footer{background:var(--green-dark);color:#D5E5DD;padding:60px 0 28px}
 .note{margin:32px 0 0}
 .review blockquote{overflow-wrap:anywhere}
 @media(max-width:480px){.write{padding:22px}.write .pair{grid-template-columns:1fr}}
+.write .status{font-size:1rem;color:var(--ink)}
+.write .status.good,.write .status.bad{padding:13px 15px;border-radius:3px;font-weight:700}
+.write .status.good{background:#D6F0DF;color:#0F4A2C}
+.write .status.bad{background:#FBE0D8;color:#8E2A0C}
+.review.new{outline:4px solid var(--gold)}
